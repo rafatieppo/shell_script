@@ -31,11 +31,12 @@ pyflakes
 pylint
 pysqlite3
 python-lsp-server          # python lsp    
+pyright
 python-magic
+black
 Pandas
 Pweave
 requests
-rope
 rope
 ruff                                    # python lsp
 scikit-learn

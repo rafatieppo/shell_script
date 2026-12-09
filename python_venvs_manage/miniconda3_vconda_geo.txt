@@ -30,8 +30,10 @@ pylint
 pyright                    # python lsp
 pysal
 pysqlite3
-python-lsp-server                       # python lsp    
+python-lsp-server  
+pyright
 python-magic
+black
 Pandas
 # qgis
 rasterio

@@ -1,0 +1,75 @@
+# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
+# Initialization code that may require console input (password prompts, [y/n]
+# confirmations, etc.) must go above this block; everything else may go below.
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
+# --- PATH ---
+# export PATH=$GOPATH/bin:/usr/local/go/bin:$PATH
+
+# --- Variáveis básicas ---
+export EDITOR="${EDITOR:-nano}"
+
+# --- Aliases ---
+alias ls='ls --color=auto'
+alias ll='ls -lah --color=auto'
+alias grep='grep --color=auto'
+alias ec='$EDITOR "$HOME/.zshrc"'
+alias sc='source "$HOME/.zshrc"'
+
+# --- Histórico ---
+setopt histignorealldups sharehistory
+HISTSIZE=5000
+SAVEHIST=5000
+HISTFILE=~/.zsh_history
+
+# --- Configurações necessárias para temas do Oh My Zsh ---
+setopt prompt_subst
+autoload -Uz colors && colors
+
+# --- Prompt nativo (mantido comentado para não conflitar com o zplug) ---
+# autoload -Uz promptinit
+# promptinit
+# prompt bart
+
+# Evita erro nos temas do Oh My Zsh que verificam repositórios SVN
+# svn_prompt_info() {}
+
+# --- zplug ---
+source /usr/share/zplug/init.zsh
+
+# Bibliotecas base do Oh My Zsh (evita erros de git_prompt_info e cores nos temas)
+zplug "lib/async_prompt", from:oh-my-zsh
+zplug "lib/git", from:oh-my-zsh
+zplug "lib/theme-and-appearance", from:oh-my-zsh
+
+# Plugins
+zplug "zsh-users/zsh-autosuggestions"
+zplug "zsh-users/zsh-completions"
+# defer:2 garante que o syntax-highlighting carregue por último
+zplug "zsh-users/zsh-syntax-highlighting", defer:2
+
+# Tema (ative apenas UM por vez)
+#zplug "themes/candy", from:oh-my-zsh, as:theme
+# zplug "themes/ys", from:oh-my-zsh, as:theme
+#zplug "spaceship-prompt/spaceship-prompt", use:spaceship.zsh, from:github, as:theme
+zplug "romkatv/powerlevel10k", as:theme, depth:1
+
+# Instala plugins ausentes automaticamente
+if ! zplug check --verbose; then
+    printf "Install? [y/N]: "
+    if read -q; then
+        echo; zplug install
+    fi
+fi
+
+# Carrega plugins e tema sem poluir a tela
+zplug load
+
+# Inicializa o sistema de autocompletar APÓS o zplug carregar o zsh-completions
+autoload -Uz compinit
+compinit
+
+# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh

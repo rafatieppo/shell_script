@@ -3,22 +3,23 @@ dynamic_title = true
 
 [font]
 size = 14
+normal = { family = "JetBrainsMono Nerd Font", style = "Regular" }
 
-[font.normal]
-family = "Menlo"
-style = "Regular"
+#[font.normal]
+#family = "Menlo"
+#style = "Regular"
 
-[font.bold]
-family = "Menlo"
-style = "Bold"
+#[font.bold]
+#family = "Menlo"
+#style = "Bold"
 
-[font.italic]
-family = "Menlo"
-style = "Italic"
+#[font.italic]
+#family = "Menlo"
+#style = "Italic"
 
-[font.bold_italic]
-family = "Menlo"
-style = "Bold Italic"
+#[font.bold_italic]
+#family = "Menlo"
+#style = "Bold Italic"
 
 [shell]
 program = "/usr/bin/tmux"
