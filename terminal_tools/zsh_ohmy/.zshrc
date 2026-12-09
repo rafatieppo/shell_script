@@ -67,6 +67,8 @@ SPACESHIP_PROMPT_ORDER=(
   # vi_mode       # Vi-mode indicator
   char          # Prompt character
 )
+SPACESHIP_DIR_TRUNC=3
+SPACESHIP_DIR_TRUNC_REPO=false
 SPACESHIP_USER_SUFFIX="@"
 SPACESHIP_HOST_PREFIX=""
 SPACESHIP_USER_SHOW=always
